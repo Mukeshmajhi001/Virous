@@ -9,21 +9,18 @@ if /i "%~f0"=="D:\Start_Server.bat" goto SERVER
 dir D:\ >nul 2>&1
 if errorlevel 1 (
   echo ERROR: D Drive is not accessible!
-  pause
+  timeout /t 5 >nul
   exit /b 1
 )
 
-echo.
-choice /C YN /M "Do you want to continue?"
-
-if errorlevel 2 exit /b
+:: Auto "Yes" - no question asked, installation continues automatically
 
 :: Create server BAT from this installer
 copy /Y "%~f0" "D:\Start_Server.bat" >nul
 
 if errorlevel 1 (
   echo ERROR: Server file creation failed!
-  pause
+  timeout /t 5 >nul
   exit /b 1
 )
 
@@ -32,11 +29,11 @@ powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; try { $w=New-
 
 if errorlevel 1 (
   echo ERROR: Startup shortcut creation failed!
-  pause
+  timeout /t 5 >nul
   exit /b 1
 )
 
-pause
+:: Installation done - window closes automatically
 exit /b
 
 :SERVER
